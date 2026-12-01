@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOID HARVEST — twin-stick arena shooter</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #03040a; overflow: hidden; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #e8f6ff;
+  }
+  #wrap { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
+  canvas { display: block; width: 100%; height: 100%; background: #03040a; cursor: crosshair; }
+  /* ---- DOM HUD (visible during play, pause and game over) ---- */
+  #hud {
+    position: absolute; inset: 0; pointer-events: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  }
+  #hud-wave {
+    position: absolute; top: 14px; left: 20px;
+    font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #54c8ff;
+  }
+  #hud-score-wrap { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); text-align: center; }
+  #hud-score-label { font-size: 12px; font-weight: 700; letter-spacing: 4px; color: #8fa8ff; }
+  #hud-score { font-size: 34px; font-weight: 800; line-height: 1.05; color: #ffffff; }
+  #hud-combo-label { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: #8fa8ff; margin-top: 2px; }
+  #hud-combo-track {
+    width: 170px; height: 7px; margin: 4px auto 0;
+    background: rgba(255, 255, 255, 0.14); border-radius: 4px; overflow: hidden;
+  }
+  #hud-combo-bar { height: 100%; width: 0%; background: #54c8ff; border-radius: 4px; }
+  #hud-lives-wrap { position: absolute; top: 14px; right: 20px; text-align: right; }
+  #hud-lives { font-size: 22px; letter-spacing: 3px; color: #ff5d73; }
+  #hud-credits { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8fa8ff; margin-top: 2px; }
+  #hud-bottom { position: absolute; left: 20px; bottom: 14px; }
+  #hud-dash-label { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #8fa8ff; }
+  #hud-dash-track {
+    width: 130px; height: 7px; margin-top: 4px;
+    background: rgba(255, 255, 255, 0.14); border-radius: 4px; overflow: hidden;
+  }
+  #hud-dash-bar { height: 100%; width: 100%; background: #7dff6a; border-radius: 4px; }
+  #hud-powerups { margin-top: 8px; font-size: 14px; font-weight: 800; letter-spacing: 1px; }
+  #hud-powerups .pu { margin-right: 12px; }
+  #hud-mute {
+    position: absolute; right: 20px; bottom: 14px;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #8fa8ff;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud" style="display:none">
+    <div id="hud-wave">WAVE 1</div>
+    <div id="hud-score-wrap">
+      <div id="hud-score-label">SCORE</div>
+      <div id="hud-score">0</div>
+      <div id="hud-combo-label">COMBO</div>
+      <div id="hud-combo-track"><div id="hud-combo-bar"></div></div>
+    </div>
+    <div id="hud-lives-wrap">
+      <div id="hud-lives">▲▲▲</div>
+      <div id="hud-credits">CREDITS 3</div>
+    </div>
+    <div id="hud-bottom">
+      <div id="hud-dash-label">DASH READY [SPACE]</div>
+      <div id="hud-dash-track"><div id="hud-dash-bar"></div></div>
+      <div id="hud-powerups"></div>
+    </div>
+    <div id="hud-mute">SOUND ON [M]</div>
+  </div>
+</div>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/entities.js"></script>
+<script src="src/input.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
